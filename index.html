@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculus & Diff Eq Flashcards — Summer Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
+<style>
+  :root{
+    --paper:#EEF2F0; --paper-line:#C7D3CE; --ink:#1C2A2C; --blue:#2B4C5E; --blue-soft:#5B7A8C;
+    --red:#AD3A2E; --muted:#6B7C78; --card:#FBFCFB; --card-border:#D3DBD8; --gold:#9A6B1E;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background-color:var(--paper);
+    background-image:
+      repeating-linear-gradient(to bottom, transparent, transparent 27px, var(--paper-line) 27px, var(--paper-line) 28px),
+      repeating-linear-gradient(to right, transparent, transparent 27px, rgba(199,211,206,0.35) 27px, rgba(199,211,206,0.35) 28px);
+    color:var(--ink); font-family:'IBM Plex Sans', sans-serif; line-height:1.5; min-height:100vh;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  header{
+    position:sticky; top:0; z-index:20; background:var(--paper); border-bottom:2px solid var(--ink);
+    padding:14px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  .brand{display:flex; flex-direction:column; gap:2px;}
+  .brand .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:2px; color:var(--red); text-transform:uppercase;}
+  .brand h1{margin:0; font-size:20px; letter-spacing:0.5px; color:var(--blue); font-family:'IBM Plex Mono', monospace; font-weight:600;}
+  .lifetime-badge{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--muted);
+    border:1px solid var(--paper-line); border-radius:4px; padding:6px 10px;
+  }
+  main{max-width:720px; margin:0 auto; padding:28px 24px 80px;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; letter-spacing:0.5px; text-transform:uppercase;
+    border-radius:4px; padding:10px 16px; cursor:pointer; font-weight:600; border:1px solid var(--paper-line);
+    background:none; color:var(--muted);
+  }
+  .btn:hover{color:var(--red); border-color:var(--red);}
+  .btn.primary{background:var(--blue); color:var(--paper); border:none;}
+  .btn.primary:hover{background:var(--ink);}
+  .btn.danger{color:var(--red); border-color:var(--red);}
+  .btn:disabled{opacity:0.4; cursor:not-allowed;}
+  .btn:disabled:hover{color:var(--muted); border-color:var(--paper-line);}
+
+  /* ---------- SETUP SCREEN ---------- */
+  .setup-section{margin-bottom:32px;}
+  .setup-label{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--blue); margin-bottom:12px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .quickbtns{display:flex; gap:8px;}
+  .quickbtns button{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.5px;
+    background:none; border:1px solid var(--paper-line); color:var(--muted); border-radius:3px; padding:4px 8px; cursor:pointer;
+  }
+  .quickbtns button:hover{color:var(--red); border-color:var(--red);}
+  .topic-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  @media (max-width:520px){ .topic-grid{grid-template-columns:1fr;} }
+  .topic-chip{
+    display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--card-border);
+    border-radius:4px; padding:12px 14px; cursor:pointer; user-select:none;
+  }
+  .topic-chip.checked{border-color:var(--blue); background:rgba(43,76,94,0.05);}
+  .topic-chip input{accent-color:var(--blue); width:16px; height:16px; flex-shrink:0;}
+  .topic-chip .tname{font-size:14px; color:var(--ink);}
+  .topic-chip .tweight{font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--muted); margin-left:auto;}
+
+  .count-row{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+  .count-row input[type=number]{
+    font-family:'IBM Plex Mono', monospace; font-size:18px; width:90px; padding:8px 10px;
+    border:2px solid var(--ink); border-radius:4px; background:var(--card); color:var(--ink);
+  }
+  .preset-row{display:flex; gap:8px; flex-wrap:wrap;}
+  .preset-row button{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; border:1px solid var(--paper-line); background:var(--card);
+    color:var(--blue-soft); border-radius:4px; padding:7px 12px; cursor:pointer;
+  }
+  .preset-row button.active{background:var(--blue); color:var(--paper); border-color:var(--blue);}
+  .preset-row button:hover{border-color:var(--blue);}
+
+  .timer-toggle-row{display:flex; align-items:center; gap:10px; margin-bottom:10px;}
+  .timer-toggle-row input[type=checkbox]{accent-color:var(--red); width:16px; height:16px;}
+  .timer-config{display:flex; align-items:center; gap:10px; margin-top:6px;}
+  .timer-config input[type=number]{
+    font-family:'IBM Plex Mono', monospace; font-size:15px; width:70px; padding:6px 8px;
+    border:2px solid var(--ink); border-radius:4px; background:var(--card); color:var(--ink);
+  }
+  .timer-hint{font-size:12.5px; color:var(--muted);}
+
+  .start-btn-row{margin-top:32px; display:flex; flex-direction:column; align-items:center; gap:8px;}
+  .start-btn{
+    font-family:'IBM Plex Mono', monospace; font-size:15px; letter-spacing:1px; text-transform:uppercase;
+    background:var(--red); color:var(--paper); border:none; padding:16px 36px; border-radius:6px;
+    cursor:pointer; font-weight:700;
+  }
+  .start-btn:hover{background:var(--ink);}
+  .start-btn:disabled{background:var(--muted); cursor:not-allowed;}
+  .start-warning{font-size:12.5px; color:var(--red); font-family:'IBM Plex Mono', monospace;}
+
+  /* ---------- QUIZ SCREEN ---------- */
+  .quiz-topbar{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; flex-wrap:wrap;}
+  .quiz-progress-text{font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--blue); font-weight:600;}
+  .timer-badge{
+    font-family:'IBM Plex Mono', monospace; font-size:15px; font-weight:700; padding:6px 12px;
+    border-radius:4px; border:2px solid var(--blue); color:var(--blue);
+  }
+  .timer-badge.urgent{border-color:var(--red); color:var(--red); animation:pulse 1s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.55;}}
+  @media (prefers-reduced-motion: reduce){ .timer-badge.urgent{animation:none;} }
+  .progress-track{height:5px; background:var(--paper-line); border-radius:3px; overflow:hidden; margin-bottom:22px;}
+  .progress-fill{height:100%; background:var(--blue); transition:width .25s ease;}
+  @media (prefers-reduced-motion: reduce){ .progress-fill{transition:none;} }
+
+  .flashcard{
+    background:var(--card); border:1px solid var(--card-border); border-left:4px solid var(--blue);
+    border-radius:5px; padding:26px 26px 22px; min-height:260px; display:flex; flex-direction:column;
+  }
+  .flashcard.solved-correct{border-left-color:#3E7A4F;}
+  .flashcard.solved-incorrect{border-left-color:var(--red);}
+  .card-topic{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:1px; text-transform:uppercase;
+    color:var(--muted); margin-bottom:10px;
+  }
+  .card-prompt{font-size:17px; color:var(--ink); line-height:1.6; flex-grow:0;}
+  .badge-open{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:1px; text-transform:uppercase;
+    color:var(--gold); border:1px solid var(--gold); border-radius:3px; padding:2px 7px; margin-left:8px;
+  }
+  .answer-row{display:flex; flex-wrap:wrap; gap:10px 14px; align-items:flex-end; margin-top:20px;}
+  .field{display:flex; flex-direction:column; gap:3px;}
+  .field label{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;}
+  .field input{
+    font-family:'IBM Plex Mono', monospace; font-size:15px; color:var(--ink);
+    border:none; border-bottom:2px solid var(--ink); background:transparent; padding:5px 2px; min-width:160px; outline:none;
+  }
+  .field input:focus{border-color:var(--red); background:rgba(173,58,46,0.03);}
+  .check-btn{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; letter-spacing:1px; text-transform:uppercase;
+    background:var(--blue); color:var(--paper); border:none; padding:11px 18px; border-radius:4px; cursor:pointer; font-weight:600;
+  }
+  .check-btn:hover{background:var(--ink);}
+  .hint-text{font-size:11.5px; color:var(--muted); margin-top:4px; width:100%;}
+  .feedback{margin-top:14px; display:flex; align-items:center; gap:8px; font-family:'IBM Plex Mono', monospace; font-size:14px;}
+  .feedback.hidden{display:none;}
+  .mark{font-size:22px; transform:rotate(-6deg); display:inline-block; color:var(--red);}
+  .feedback.correct .mark{color:#3E7A4F;}
+  .feedback .msg{color:var(--ink);}
+  .feedback.correct .msg{color:#3E7A4F;}
+
+  .lock-notice{
+    margin-top:18px; padding:12px 14px; background:rgba(107,124,120,0.08); border:1px dashed var(--paper-line);
+    border-radius:4px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--muted);
+    display:flex; align-items:center; gap:8px;
+  }
+  .reveal-btn{
+    margin-top:18px; font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.5px; text-transform:uppercase;
+    background:var(--card); border:1px solid var(--gold); color:var(--gold); border-radius:4px; padding:9px 14px; cursor:pointer;
+  }
+  .reveal-btn:hover{background:var(--gold); color:var(--paper);}
+  details.solution{margin-top:16px;}
+  details.solution summary{
+    cursor:pointer; font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:1px; text-transform:uppercase;
+    color:var(--blue-soft); list-style:none; display:inline-block;
+  }
+  details.solution summary::-webkit-details-marker{display:none;}
+  details.solution summary:before{content:"▸ ";}
+  details.solution[open] summary:before{content:"▾ ";}
+  details.solution[open] summary{color:var(--red);}
+  .sol-body{margin-top:8px; padding-top:8px; border-top:1px dashed var(--card-border); font-size:14px; color:var(--ink); line-height:1.65;}
+  .sol-body .final{color:var(--blue); font-weight:600;}
+
+  .nav-row{display:flex; justify-content:space-between; align-items:center; margin-top:18px; gap:10px;}
+  .nav-row .spacer{flex-grow:1;}
+
+  /* ---------- RESULTS SCREEN ---------- */
+  .results-summary{
+    background:var(--card); border:1px solid var(--card-border); border-radius:6px; padding:24px;
+    text-align:center; margin-bottom:24px;
+  }
+  .results-score{font-family:'IBM Plex Mono', monospace; font-size:40px; font-weight:700; color:var(--blue);}
+  .results-sub{color:var(--muted); font-size:13.5px; margin-top:6px;}
+  .results-list{display:flex; flex-direction:column; gap:6px; margin-bottom:24px;}
+  .results-row{
+    display:flex; align-items:center; gap:10px; padding:9px 12px; background:var(--card);
+    border:1px solid var(--card-border); border-radius:4px; cursor:pointer; font-size:13px;
+  }
+  .results-row:hover{border-color:var(--blue);}
+  .results-row .ricon{font-family:'IBM Plex Mono', monospace; font-weight:700; width:18px; text-align:center; flex-shrink:0;}
+  .results-row .ricon.correct{color:#3E7A4F;}
+  .results-row .ricon.incorrect{color:var(--red);}
+  .results-row .ricon.unattempted{color:var(--muted);}
+  .results-row .ricon.open{color:var(--gold);}
+  .results-row .rtext{color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex-grow:1;}
+  .results-row .rtopic{font-family:'IBM Plex Mono', monospace; font-size:10px; color:var(--muted); flex-shrink:0;}
+
+  footer{max-width:720px; margin:0 auto 60px; padding:0 24px; color:var(--muted); font-size:12.5px;}
+  @media (max-width:520px){
+    header{padding:12px 16px;} main, footer{padding-left:16px; padding-right:16px;}
+    .brand h1{font-size:16px;} .field input{min-width:110px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="eyebrow">Summer Review — Junior Year Prep</span>
+    <h1>Calc &amp; Diff Eq Flashcards</h1>
+  </div>
+  <div class="lifetime-badge" id="lifetimeBadge">Lifetime solved: 0</div>
+</header>
+
+<main id="main"></main>
+<footer>Problems are freshly generated — same topics, new numbers every test. Solutions unlock once you've made an attempt.</footer>
+
+<script>
+// ================= GENERATOR ENGINE =================
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function randNonZeroInt(min, max) { let v; do { v = randInt(min, max); } while (v === 0); return v; }
+function randChoice(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+const SUP = {0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'};
+function sup(n) { return String(n).split('').map(d => SUP[d]).join(''); }
+function coefX(a, varStr) { return (Math.abs(a) === 1 ? '' : String(Math.abs(a))) + varStr; }
+function dynTol(answer, floor=0.02, rel=0.003) { return Math.max(floor, Math.abs(answer)*rel); }
+function signedTerm(m) { return m >= 0 ? `+ ${m}` : `− ${-m}`; }
+function linTerm(m) { return m >= 0 ? `x − ${m}` : `x + ${-m}`; }
+function polyPretty(terms) {
+  const parts = terms.filter(t => t.coeff !== 0).map(t => {
+    const a = Math.abs(t.coeff);
+    const varPart = t.power === 0 ? '' : (t.power === 1 ? 'x' : 'x' + sup(t.power));
+    const numPart = (varPart !== '' && a === 1) ? '' : String(a);
+    return { neg: t.coeff < 0, text: numPart + varPart };
+  });
+  if (parts.length === 0) return '0';
+  let out = (parts[0].neg ? '−' : '') + parts[0].text;
+  for (let i = 1; i < parts.length; i++) out += (parts[i].neg ? ' − ' : ' + ') + parts[i].text;
+  return out;
+}
+function polyExpr(terms) {
+  const kept = terms.filter(t => t.coeff !== 0);
+  if (kept.length === 0) return '0';
+  return kept.map(t => t.power === 0 ? `(${t.coeff})` : `(${t.coeff})*x^${t.power}`).join('+');
+}
+
+// ---- SECTION 0: LIMITS & CONTINUITY ----
+function T0_diffSquares() {
+  const k = randChoice([-9,-8,-7,-6,-5,-4,-3,3,4,5,6,7,8,9]);
+  const answer = 2 * k;
+  return { type:'numeric', answer, tol:dynTol(answer,0.05,0.003),
+    prompt:`Evaluate: lim (x→${k}) of (x² − ${k*k})/(${linTerm(k)})`,
+    solution:`Factor: x² − ${k*k} = (${linTerm(k)})(x + ${k}). Cancel, leaving x + ${k}. At x=${k}: <span class='final'>${k} + ${k} = ${answer}</span>.` };
+}
+function T0_sinRatio() {
+  const a = randInt(1,9), b = randNonZeroInt(1,9);
+  const answer = a / b;
+  return { type:'numeric', answer, tol:dynTol(answer,0.001,0.002),
+    prompt:`Evaluate: lim (x→0) of sin(${coefX(a,'x')})/(${coefX(b,'x')})`,
+    solution:`Rewrite as (${a}/${b})·[sin(${coefX(a,'x')})/(${coefX(a,'x')})] → ${a}/${b} since sin(u)/u→1. <span class='final'>${answer.toFixed(4)}</span>.` };
+}
+function T0_ratAtInfinity() {
+  const a = randNonZeroInt(-9,9), b = randNonZeroInt(-9,9);
+  const r1 = randInt(-9,9), r2 = randInt(-9,9), r3 = randNonZeroInt(-9,9);
+  const answer = a / b;
+  const num = polyPretty([{coeff:a,power:3},{coeff:r1,power:1},{coeff:r2,power:0}]);
+  const den = polyPretty([{coeff:b,power:3},{coeff:r3,power:2}]);
+  return { type:'numeric', answer, tol:dynTol(answer,0.005,0.002),
+    prompt:`Evaluate: lim (x→∞) of (${num})/(${den})`,
+    solution:`Same-degree rational function: limit is the ratio of leading coefficients. <span class='final'>${a}/${b} = ${answer.toFixed(4)}</span>.` };
+}
+function T0_xlnx() {
+  const n = randChoice([1,2,3]), a = randInt(1,6);
+  return { type:'numeric', answer:0, tol:dynTol(0,0.01,0.003),
+    prompt:`Evaluate: lim (x→0⁺) of ${coefX(a, n>1?'x'+sup(n):'x')}·ln(x)`,
+    solution:`0·(−∞) form; L'Hôpital shows the power of x always dominates ln(x)'s growth. <span class='final'>0</span> regardless of the constants.` };
+}
+function T0_discontinuities() {
+  const k = randInt(2,9), p = randNonZeroInt(-9,9);
+  return { type:'multi-numeric', orderIndependent:true,
+    fields:[{label:'x-value 1', answer:-k, tol:0.01},{label:'x-value 2', answer:k, tol:0.01}],
+    prompt:`f(x) = (${linTerm(-p)})/(x² − ${k*k}) has two discontinuities. Enter both x-values (order doesn't matter).`,
+    solution:`Denominator zero at x=${k} and x=−${k}; numerator doesn't vanish there. <span class='final'>Infinite discontinuities at x = ${k} and x = −${k}</span>.` };
+}
+
+// ---- SECTION 1: DERIVATIVES ----
+function T1_powerRule() {
+  const a = randNonZeroInt(-6,6), b = randNonZeroInt(-6,6), c = randNonZeroInt(-9,9), d = randInt(-9,9);
+  const terms = [{coeff:a,power:5},{coeff:b,power:3},{coeff:c,power:1},{coeff:d,power:0}];
+  const dTerms = [{coeff:5*a,power:4},{coeff:3*b,power:2},{coeff:c,power:0}];
+  return { type:'expr', vars:['x'], allowConstant:false, correctExpr: polyExpr(dTerms),
+    samples:[{x:1.7},{x:-2.3},{x:3.1}],
+    prompt:`Differentiate: f(x) = ${polyPretty(terms)}`,
+    solution:`Power rule term by term. <span class='final'>f'(x) = ${polyPretty(dTerms)}</span>.` };
+}
+function T1_productRule() {
+  const a = randInt(1,4), b = randNonZeroInt(1,4);
+  const correctExpr = `(2*(${a})*x*cos((${a})*x^2)*cos((${b})*x))-((${b})*sin((${a})*x^2)*sin((${b})*x))`;
+  return { type:'expr', vars:['x'], allowConstant:false, correctExpr,
+    samples:[{x:1.3},{x:-0.8},{x:2.1}],
+    prompt:`Differentiate: f(x) = sin(${coefX(a,'x²')}) · cos(${coefX(b,'x')})`,
+    solution:`Product + chain rule. <span class='final'>f'(x) = ${2*a}x·cos(${a}x²)·cos(${b}x) − ${b}·sin(${a}x²)·sin(${b}x)</span>.` };
+}
+function T1_quotientRule() {
+  const a = randInt(1,4);
+  const correctExpr = `(e^((${a})*x)*((${a})*log(x)-1/x))/(log(x))^2`;
+  return { type:'expr', vars:['x'], allowConstant:false, correctExpr,
+    samples:[{x:2.2},{x:3.7},{x:5.1}],
+    prompt:`Differentiate: f(x) = e^(${coefX(a,'x')}) / ln(x)`,
+    solution:`Quotient rule, then factor e^(${a}x). <span class='final'>f'(x) = e^(${a}x)(${a}ln x − 1/x) / (ln x)²</span>.` };
+}
+function T1_implicit() {
+  const k = randNonZeroInt(-9,9);
+  const correctExpr = `((${k})-2*x*y)/(x^2+3*y^2)`;
+  return { type:'expr', vars:['x','y'], allowConstant:false, correctExpr,
+    samples:[{x:1.4,y:0.9},{x:-0.7,y:1.6},{x:2.3,y:-1.1}],
+    prompt:`Find dy/dx by implicit differentiation: x²y + y³ = ${k}x`,
+    solution:`2xy + x²y′ + 3y²y′ = ${k}. <span class='final'>y′ = (${k} − 2xy)/(x² + 3y²)</span>.` };
+}
+function T1_arctan() {
+  const k = randInt(-4,4);
+  const correctExpr = `(2*x)/(1+(x^2+(${k}))^2)`;
+  return { type:'expr', vars:['x'], allowConstant:false, correctExpr,
+    samples:[{x:0.6},{x:-1.4},{x:2.2}],
+    prompt:`Differentiate: f(x) = arctan(x² ${signedTerm(k)})`,
+    solution:`d/dx[arctan(u)]=u′/(1+u²), u=x²${signedTerm(k)}. <span class='final'>f'(x) = 2x / (1 + (x² ${signedTerm(k)})²)</span>.` };
+}
+function T1_logPower() {
+  const k = randInt(1,3);
+  const correctExpr = `(${k})*x^((${k})*x)*(log(x)+1)`;
+  return { type:'expr', vars:['x'], allowConstant:false, correctExpr,
+    samples:[{x:0.8},{x:1.6},{x:2.9}],
+    prompt:`Differentiate using logarithmic differentiation: f(x) = x^(${coefX(k,'x')})`,
+    solution:`ln y = ${k}x·ln x; y′/y=${k}ln x+${k}. <span class='final'>f'(x) = ${k}x^(${k}x)(ln x + 1)</span>.` };
+}
+function T1_secondDeriv() {
+  const a = randNonZeroInt(-9,9);
+  const correctExpr = `12*x^2+(${2*a})`;
+  return { type:'expr', vars:['x'], allowConstant:false, correctExpr,
+    samples:[{x:1.5},{x:-2.2},{x:3.3}],
+    prompt:`Find the second derivative: f(x) = x⁴ ${signedTerm(a)}x²`,
+    solution:`f'(x)=4x³+${2*a}x. <span class='final'>f''(x) = 12x² ${signedTerm(2*a)}</span>.` };
+}
+
+// ---- SECTION 2: APPLICATIONS OF DERIVATIVES ----
+const TRIPLES = [[3,4,5],[5,12,13],[6,8,10],[8,15,17],[7,24,25],[9,12,15],[12,16,20],[10,24,26]];
+function T2_ladder() {
+  const [x0,y0,L] = randChoice(TRIPLES);
+  const r = randInt(1,6);
+  const answer = (x0/y0)*r;
+  return { type:'numeric', answer, tol:dynTol(answer,0.01,0.003),
+    prompt:`A ${L}-ft ladder leans against a wall. The bottom slides away at ${r} ft/s. How fast (magnitude, in ft/s) is the top sliding down when the bottom is ${x0} ft from the wall?`,
+    solution:`x²+y²=${L}²; at x=${x0}, y=${y0}. dy/dt=−(x/y)(dx/dt). <span class='final'>${x0}/${y0} × ${r} = ${answer.toFixed(4)} ft/s</span>.` };
+}
+function T2_optimizeRect() {
+  const P = 4*randInt(10,50);
+  const side = P/4;
+  return { type:'multi-numeric', orderIndependent:true,
+    fields:[{label:'length (m)', answer:side, tol:dynTol(side,0.05,0.003)},{label:'width (m)', answer:side, tol:dynTol(side,0.05,0.003)}],
+    prompt:`Find the dimensions of a rectangle with perimeter ${P} m that maximize its area.`,
+    solution:`A(l)=l(${P/2}−l); A′=0 at l=${side}, so w=${side}. <span class='final'>${side} m × ${side} m square</span>.` };
+}
+function T2_cylinder() {
+  const V = randInt(200,1000);
+  const r = Math.cbrt(V/(2*Math.PI));
+  const h = 2*r;
+  return { type:'multi-numeric', orderIndependent:false,
+    fields:[{label:'radius (cm)', answer:r, tol:dynTol(r,0.05,0.003)},{label:'height (cm)', answer:h, tol:dynTol(h,0.05,0.003)}],
+    prompt:`A cylindrical can must hold ${V} cm³. Minimize the surface area — find the radius and height.`,
+    solution:`r³=V/(2π) → r=${r.toFixed(3)} cm, h=2r=${h.toFixed(3)} cm.` };
+}
+function T2_cubicCritical() {
+  const a = randNonZeroInt(-6,6), b = randInt(-15,-1), c = randInt(-9,9);
+  const disc = Math.sqrt(a*a - 3*b);
+  const root1 = (-a - disc)/3, root2 = (-a + disc)/3;
+  return { type:'multi-numeric', orderIndependent:false,
+    fields:[{label:'local max at x =', answer:root1, tol:0.03},{label:'local min at x =', answer:root2, tol:0.03}],
+    prompt:`f(x) = x³ ${signedTerm(a)}x² ${signedTerm(b)}x ${signedTerm(c)}. Find the x-values of the local max and local min.`,
+    solution:`f'(x)=3x²+${2*a}x+${b}, zero at x=${root1.toFixed(3)} and x=${root2.toFixed(3)}. Smaller root = local max, larger = local min.` };
+}
+function T2_linearApprox() {
+  const k = randInt(4,20), d = randChoice([1,2,-1,-2]);
+  const N = k*k + d;
+  const answer = k + d/(2*k);
+  return { type:'numeric', answer, tol:dynTol(answer,0.01,0.002),
+    prompt:`Use linear approximation to estimate √${N}.`,
+    solution:`a=${k*k}, f'(a)=1/${2*k}. <span class='final'>${k} + (${d})/${2*k} = ${answer.toFixed(4)}</span>.` };
+}
+function T2_inflection() {
+  const a = randNonZeroInt(-9,9);
+  const x2 = -a/2;
+  return { type:'multi-numeric', orderIndependent:true,
+    fields:[{label:'x-value 1', answer:0, tol:0.01},{label:'x-value 2', answer:x2, tol:0.02}],
+    prompt:`Find the inflection points (x-values) of f(x) = x⁴ ${signedTerm(a)}x³.`,
+    solution:`f''(x)=6x(2x+${a}), zero at x=0 and x=${x2.toFixed(3)}. <span class='final'>x = 0 and x = ${x2.toFixed(3)}</span>.` };
+}
+function T2_lhopital() {
+  const a = randNonZeroInt(-5,5), b = randNonZeroInt(-5,5);
+  const answer = a/b;
+  return { type:'numeric', answer, tol: dynTol(answer,0.001,0.002),
+    prompt:`Evaluate using L'Hôpital's Rule: lim (x→0) of (e^(${coefTermSigned(a,'x')}) − 1)/(${coefTermSigned(b,'x')})`,
+    solution:`This is 0/0. Differentiate top and bottom: d/dx[e^(${a}x)−1]=${a}e^(${a}x), d/dx[${b}x]=${b}. At x=0: <span class='final'>${a}/${b} = ${answer.toFixed(4)}</span>.` };
+}
+
+// ---- SECTION 3: INTEGRALS ----
+function T3_powerRuleAntideriv() {
+  const a = randNonZeroInt(-6,6), b = randNonZeroInt(-9,9), c = randInt(-9,9);
+  const integrandTerms = [{coeff:a,power:3},{coeff:b,power:1},{coeff:c,power:0}];
+  const correctExpr = `(${a}/4)*x^4+(${b}/2)*x^2+(${c})*x`;
+  return { type:'expr', vars:['x'], allowConstant:true, correctExpr,
+    samples:[{x:1.2},{x:-1.7},{x:2.6}],
+    prompt:`∫ (${polyPretty(integrandTerms)}) dx`,
+    solution:`<span class='final'>(${a}/4)x⁴ + (${b}/2)x² + ${c}x + C</span>.` };
+}
+function T3_uSub() {
+  const k = randInt(1,9);
+  const correctExpr = `(1/3)*(x^2+(${k}))^(3/2)`;
+  return { type:'expr', vars:['x'], allowConstant:true, correctExpr,
+    samples:[{x:1.1},{x:-2.4},{x:3.0}],
+    prompt:`∫ x·√(x² + ${k}) dx`,
+    solution:`u=x²+${k}. <span class='final'>(1/3)(x²+${k})^(3/2) + C</span>.` };
+}
+function T3_byParts() {
+  const a = randInt(1,4);
+  const correctExpr = `(x/(${a}))*e^((${a})*x)-(1/(${a*a}))*e^((${a})*x)`;
+  return { type:'expr', vars:['x'], allowConstant:true, correctExpr,
+    samples:[{x:0.9},{x:-1.3},{x:2.5}],
+    prompt:`∫ x·e^(${coefX(a,'x')}) dx`,
+    solution:`u=x, dv=e^(${a}x)dx. <span class='final'>(x/${a})e^(${a}x) − (1/${a*a})e^(${a}x) + C</span>.` };
+}
+function T3_lnIntegral() {
+  const a = randInt(1,5);
+  const correctExpr = `x*log((${a})*x)-x`;
+  return { type:'expr', vars:['x'], allowConstant:true, correctExpr,
+    samples:[{x:1.4},{x:2.6},{x:4.1}],
+    prompt:`∫ ln(${coefX(a,'x')}) dx`,
+    solution:`u=ln(${a}x), dv=dx. <span class='final'>x·ln(${a}x) − x + C</span>.` };
+}
+function T3_partialFractions() {
+  let r1, r2;
+  do { r1 = randInt(-6,6); r2 = randInt(-6,6); } while (r1 === r2);
+  const p = randNonZeroInt(-6,6), q = randInt(-9,9);
+  const A = (p*r1+q)/(r1-r2), B = (p*r2+q)/(r2-r1);
+  const correctExpr = `(${A})*log(x-(${r1}))+(${B})*log(x-(${r2}))`;
+  const base = Math.max(r1,r2);
+  const quadB = -(r1+r2), quadC = r1*r2;
+  return { type:'expr', vars:['x'], allowConstant:true, correctExpr,
+    samples:[{x:base+1.3},{x:base+2.6},{x:base+4.0}],
+    prompt:`∫ (${p}x ${signedTerm(q)})/(x² ${signedTerm(quadB)}x ${signedTerm(quadC)}) dx`,
+    solution:`Factor as (${linTerm(r1)})(${linTerm(r2)}), split A/(${linTerm(r1)})+B/(${linTerm(r2)}): A=${A.toFixed(4)}, B=${B.toFixed(4)}. <span class='final'>${A.toFixed(3)}ln|${linTerm(r1)}| + ${B.toFixed(3)}ln|${linTerm(r2)}| + C</span>.` };
+}
+function T3_trigPower() {
+  const a = randInt(1,3);
+  const correctExpr = `(sin((${a})*x))^4/(4*(${a}))`;
+  return { type:'expr', vars:['x'], allowConstant:true, correctExpr,
+    samples:[{x:0.7},{x:-1.1},{x:2.0}],
+    prompt:`∫ sin³(${coefX(a,'x')})·cos(${coefX(a,'x')}) dx`,
+    solution:`u=sin(${a}x). <span class='final'>sin⁴(${a}x)/${4*a} + C</span>.` };
+}
+function T3_definiteSin2() {
+  const a = randInt(1,5);
+  const answer = a*Math.PI/4;
+  return { type:'numeric', answer, tol:dynTol(answer,0.005,0.003),
+    prompt:`Evaluate: ∫₀^(π/2) ${coefX(a,'')}sin²(x) dx`,
+    solution:`sin²x=(1−cos2x)/2. <span class='final'>${a}π/4 ≈ ${answer.toFixed(4)}</span>.` };
+}
+function T3_trigSub() {
+  const k = randInt(2,6);
+  const correctExpr = `asin(x/(${k}))`;
+  return { type:'expr', vars:['x'], allowConstant:true, correctExpr,
+    samples:[{x:0},{x:0.3*k},{x:-0.4*k}],
+    prompt:`∫ 1/√(${k*k} − x²) dx`,
+    solution:`Standard form with a=${k}. <span class='final'>arcsin(x/${k}) + C</span>.` };
+}
+
+// ---- SECTION 4: APPLICATIONS OF INTEGRALS ----
+function T4_areaBetween() {
+  const k = randInt(2,8);
+  const answer = Math.pow(k,3)/6;
+  return { type:'numeric', answer, tol:dynTol(answer,0.01,0.003),
+    prompt:`Find the area between y = x² and y = ${k}x.`,
+    solution:`Curves meet at x=0,${k}. <span class='final'>${k}³/6 = ${answer.toFixed(4)}</span>.` };
+}
+function T4_diskVolume() {
+  const a = randInt(1,5), b = randInt(2,8);
+  const answer = Math.PI*a*b*b/2;
+  return { type:'numeric', answer, tol:dynTol(answer,0.02,0.004),
+    prompt:`The region under y = √(${coefX(a,'x')}) from x=0 to x=${b} is rotated about the x-axis. Find the volume (disk method).`,
+    solution:`V=π∫₀^${b} ${a}x dx. <span class='final'>${answer.toFixed(4)}</span>.` };
+}
+function T4_shellVolume() {
+  const a = randInt(1,4);
+  const answer = Math.PI/(6*Math.pow(a,3));
+  return { type:'numeric', answer, tol:dynTol(answer,0.0005,0.003),
+    prompt:`The region enclosed between y = x and y = ${coefX(a,'x')}² in the first quadrant is rotated about the y-axis. Find the volume (shell method).`,
+    solution:`Shell method. <span class='final'>π/(6·${a}³) = ${answer.toFixed(5)}</span>.` };
+}
+function T4_arcLength() {
+  const b = randInt(1,8);
+  const answer = (2/3)*(Math.pow(1+b,1.5)-1);
+  return { type:'numeric', answer, tol:dynTol(answer,0.02,0.003),
+    prompt:`Find the arc length of y = (2/3)x^(3/2) from x=0 to x=${b}.`,
+    solution:`Arc length=∫√(1+x)dx. <span class='final'>${answer.toFixed(4)}</span>.` };
+}
+function T4_pumpTank() {
+  const R = randInt(2,8), H = randInt(4,14);
+  return { type:'reflect',
+    prompt:`A conical tank (vertex down) has top radius ${R} ft and height ${H} ft, full of water (weight-density 62.4 lb/ft³). Set up — but do not evaluate — the integral for the work to pump all the water to the top.`,
+    solution:`r(y)=(${R}/${H})y. <span class='final'>W = ∫₀^${H} 62.4π(${R}/${H} y)²(${H}−y) dy</span>.` };
+}
+
+// ---- SECTION 5: SEQUENCES & SERIES ----
+function T5_pSeriesLike() {
+  const p = randChoice([1,2,3,4,5]);
+  const converges = p > 1;
+  return { type:'text', accept: converges ? ['converges','converge','conv'] : ['diverges','diverge','div'],
+    prompt:`Determine convergence or divergence: Σ 1/(n${p>1?sup(p):''} + 1), n=1 to ∞`,
+    solution: converges ? `Behaves like a p-series with p=${p}>1. <span class='final'>Converges</span>.`
+                        : `Behaves like the harmonic series. <span class='final'>Diverges</span>.` };
+}
+function T5_ratioTest() {
+  const r = randInt(1,5), k = randChoice([1,2]);
+  const converges = r > 1;
+  return { type:'text', accept: converges ? ['converges','converge','conv'] : ['diverges','diverge','div'],
+    prompt:`Determine convergence or divergence: Σ n${k>1?sup(k):''}/${r}ⁿ, n=1 to ∞ (ratio test)`,
+    solution: converges ? `Ratio test → 1/${r}<1. <span class='final'>Converges</span>.`
+                        : `Denominator is 1ⁿ=1; terms grow without bound. <span class='final'>Diverges</span> (divergence test).` };
+}
+function T5_alternating() {
+  const p = randChoice([1,2,3]);
+  return { type:'text', accept:['converges','converge','conditionally converges','absolutely converges','conditional','absolute'],
+    prompt:`Determine convergence or divergence: Σ (−1)ⁿ/n${p>1?sup(p):''}, n=1 to ∞`,
+    solution: p===1 ? `Alternating harmonic series. <span class='final'>Converges (conditionally)</span>.`
+                     : `p=${p}>1 so Σ1/n${sup(p)} also converges. <span class='final'>Converges absolutely</span>.` };
+}
+function T5_radiusFinite() {
+  const r = randInt(2,6), c = randInt(-5,5);
+  return { type:'numeric', answer:r, tol:dynTol(r,0.05,0.003),
+    prompt:`Find the radius of convergence of Σ (x ${signedTerm(-c)})ⁿ/${r}ⁿ, n=0 to ∞.`,
+    solution:`Converges when |x${signedTerm(-c)}|<${r}. <span class='final'>Radius = ${r}</span>.` };
+}
+function T5_radiusInfinite() {
+  const c = randInt(-5,5);
+  return { type:'text', accept:['infinity','infinite','inf','all real numbers','all reals','all x','everywhere'],
+    prompt:`Find the interval of convergence of Σ (x ${signedTerm(-c)})ⁿ/n!, n=0 to ∞. (What is the radius of convergence?)`,
+    solution:`n! dominates any power, ratio→0 for every x. <span class='final'>All real numbers</span> (radius=∞).` };
+}
+function T5_taylorExp() {
+  const k = randInt(1,4);
+  const correctExpr = `1+(${k})*x+((${k*k})/2)*x^2+((${k*k*k})/6)*x^3`;
+  return { type:'expr', vars:['x'], allowConstant:false, correctExpr,
+    samples:[{x:0.5},{x:1.0},{x:-1.0},{x:2.0}],
+    prompt:`Write the Taylor series of f(x) = e^(${coefX(k,'x')}) centered at x=0, up through the x³ term.`,
+    solution:`<span class='final'>1 + ${k}x + ${k*k}/2·x² + ${k*k*k}/6·x³</span>.` };
+}
+function T5_maclaurinCos() {
+  const d = randInt(5,25)/100;
+  const answer = 1 - d*d/2 + Math.pow(d,4)/24;
+  return { type:'numeric', answer, tol:dynTol(answer,0.0005,0.002),
+    prompt:`The Maclaurin series for cos(x) through the x⁴ term is 1 − x²/2 + x⁴/24. Use it to approximate cos(${d}).`,
+    solution:`<span class='final'>${answer.toFixed(6)}</span>.` };
+}
+
+// ---- SECTION 6: MULTIVARIABLE ----
+function T6_partials() {
+  const a = randInt(1,5), k = randInt(1,3);
+  const fx = `2*(${a})*x*y^3+(${k})*y*cos((${k})*x*y)`;
+  const fy = `3*(${a})*x^2*y^2+(${k})*x*cos((${k})*x*y)`;
+  return { type:'multi-expr', vars:['x','y'],
+    samples:[{x:1.2,y:0.7},{x:-0.6,y:1.4},{x:2.1,y:-1.0}],
+    fields:[{label:'∂f/∂x', correctExpr:fx},{label:'∂f/∂y', correctExpr:fy}],
+    prompt:`f(x,y) = ${coefX(a,'x²y³')} + sin(${coefX(k,'xy')}). Find fₓ and f_y.`,
+    solution:`fₓ = ${2*a}xy³ + ${k}y·cos(${k}xy); f_y = ${3*a}x²y² + ${k}x·cos(${k}xy).` };
+}
+function T6_gradient() {
+  const a = randInt(1,4), b = randInt(1,4), c = randInt(1,4);
+  const p = randInt(1,4), q = randInt(1,4), r = randInt(1,4);
+  return { type:'multi-numeric', orderIndependent:false,
+    fields:[{label:'∂f/∂x', answer:2*a*p, tol:dynTol(2*a*p,0.01,0.003)},{label:'∂f/∂y', answer:2*b*q, tol:dynTol(2*b*q,0.01,0.003)},{label:'∂f/∂z', answer:2*c*r, tol:dynTol(2*c*r,0.01,0.003)}],
+    prompt:`Find the gradient of f(x,y,z) = ${coefX(a,'x²')} + ${coefX(b,'y²')} + ${coefX(c,'z²')} at the point (${p},${q},${r}).`,
+    solution:`∇f = (${2*a}x, ${2*b}y, ${2*c}z). <span class='final'>(${2*a*p}, ${2*b*q}, ${2*c*r})</span>.` };
+}
+function T6_criticalPoint() {
+  const p = randNonZeroInt(-8,8), q = randNonZeroInt(-8,8);
+  return { type:'multi-numeric', orderIndependent:false,
+    fields:[{label:'critical x =', answer:-p/2, tol:0.02},{label:'critical y =', answer:-q/2, tol:0.02}],
+    prompt:`Find the critical point of f(x,y) = x² + y² ${signedTerm(p)}x ${signedTerm(q)}y.`,
+    solution:`fₓ=2x${signedTerm(p)}=0, f_y=2y${signedTerm(q)}=0. <span class='final'>(${(-p/2).toFixed(2)}, ${(-q/2).toFixed(2)})</span>.` };
+}
+function T6_doubleIntegral() {
+  const a = randInt(1,5), b = randInt(1,5), W = randInt(1,6), H = randInt(1,6);
+  const answer = a*H*W*W/2 + b*W*H*H/2;
+  return { type:'numeric', answer, tol:dynTol(answer,0.05,0.004),
+    prompt:`Evaluate: ∬_D (${coefX(a,'x')} + ${coefX(b,'y')}) dA, where D is the rectangle [0,${W}] × [0,${H}].`,
+    solution:`<span class='final'>${answer.toFixed(4)}</span>.` };
+}
+function T6_directionalDeriv() {
+  const p = randInt(1,4), q = randInt(1,4), u = randNonZeroInt(-6,6), v = randNonZeroInt(-6,6);
+  const mag = Math.sqrt(u*u+v*v);
+  const answer = (2*p*q*u + p*p*v)/mag;
+  return { type:'numeric', answer, tol:dynTol(answer,0.01,0.003),
+    prompt:`Find the directional derivative of f(x,y) = x²y at (${p},${q}) in the direction of ⟨${u},${v}⟩.`,
+    solution:`∇f=(${2*p*q},${p*p}); unit vector ⟨${u},${v}⟩/${mag.toFixed(3)}. <span class='final'>${answer.toFixed(4)}</span>.` };
+}
+function T6_polarArea() {
+  const a = randInt(1,4);
+  return { type:'reflect',
+    prompt:`Set up (in polar coordinates, don't evaluate) the integral for the area of one petal of r = ${coefX(a,'')}sin(2θ).`,
+    solution:`Petal spans θ∈[0,π/2]. <span class='final'>A = (1/2)∫₀^(π/2) (${a}sin(2θ))² dθ</span>.` };
+}
+function T6_lagrange() {
+  const a = randInt(1,5), b = randInt(1,5), r = randInt(1,10);
+  const R = r*r;
+  const answer = r*Math.sqrt(a*a+b*b);
+  return { type:'numeric', answer, tol: dynTol(answer,0.02,0.003),
+    prompt:`Use Lagrange multipliers to find the maximum value of f(x,y) = ${coefX(a,'x')} + ${coefX(b,'y')} subject to the constraint x² + y² = ${R}.`,
+    solution:`∇f=λ∇g gives (${a},${b})=λ(2x,2y), so x/y=${a}/${b}. Combined with the constraint, the max occurs at x=${a}·${r}/√(${a*a}+${b*b}), y=${b}·${r}/√(${a*a}+${b*b}). <span class='final'>Max value = ${r}√(${a}²+${b}²) = ${answer.toFixed(4)}</span>.` };
+}
+
+// ---- SECTION 5 (NEW): DIFFERENTIAL EQUATIONS ----
+function coefTermSigned(k, v) { return k===1 ? v : (k===-1 ? '-'+v : `${k}${v}`); }
+function T7_expGrowthDecay() {
+  const k = randChoice([-3,-2,-1,1,2,3]);
+  const y0 = randInt(1,9);
+  const correctExpr = `(${y0})*e^((${k})*x)`;
+  return { type:'expr', vars:['x'], allowConstant:false, correctExpr,
+    samples:[{x:1.4},{x:-1.7},{x:2.1}],
+    prompt:`Solve the IVP: dy/dx = ${coefTermSigned(k,'y')}, y(0) = ${y0}. Find y(x).`,
+    solution:`Separable: dy/y=${k}dx → ln|y|=${k}x+C → y=Ae^(${k}x). y(0)=${y0} gives A=${y0}. <span class='final'>y = ${y0}e^(${k}x)</span>.` };
+}
+function T7_separableSqrt() {
+  const m = randInt(1,3);
+  const x0 = randInt(1,3);
+  const y0 = randInt(6,9);
+  const c = y0*y0 - m*x0*x0;
+  const correctExpr = `sqrt((${m})*x^2+(${c}))`;
+  return { type:'expr', vars:['x'], allowConstant:false, correctExpr,
+    samples:[{x:1.3},{x:-1.6},{x:2.2}],
+    prompt:`Solve the IVP: y·(dy/dx) = ${coefTermSigned(m,'x')}, y(${x0}) = ${y0}. Find y(x) (positive root).`,
+    solution:`Separate: y dy = ${m}x dx → y²/2=${m}x²/2+C → y²=${m}x²+C'. Using y(${x0})=${y0}: C'=${c}. <span class='final'>y = √(${m}x² + ${c})</span>.` };
+}
+function T7_linearFirstOrder() {
+  const p = randInt(1,4);
+  const q = randInt(-9,9);
+  const y0 = randInt(-9,9);
+  const correctExpr = `(${q}/${p})+((${y0})-(${q}/${p}))*e^(-(${p})*x)`;
+  return { type:'expr', vars:['x'], allowConstant:false, correctExpr,
+    samples:[{x:1.2},{x:-1.5},{x:1.9}],
+    prompt:`Solve the IVP: dy/dx ${signedTerm(p)}y = ${q}, y(0) = ${y0}. Find y(x).`,
+    solution:`Integrating factor e^(${p}x). General solution y=${q}/${p} + Ce^(-${p}x). y(0)=${y0} gives C=${y0}-${q}/${p}. <span class='final'>y = ${q}/${p} + (${y0}-${q}/${p})e^(-${p}x)</span>.` };
+}
+function T7_secondOrderDistinct() {
+  let r1, r2;
+  do { r1 = randInt(-4,4); r2 = randInt(-4,4); } while (r1===r2);
+  const a = randInt(-6,6), b = randInt(-6,6);
+  const C1 = (b - r2*a)/(r1-r2), C2 = (a*r1 - b)/(r1-r2);
+  const A = -(r1+r2), B = r1*r2;
+  const correctExpr = `(${C1})*e^((${r1})*x)+(${C2})*e^((${r2})*x)`;
+  return { type:'expr', vars:['x'], allowConstant:false, correctExpr,
+    samples:[{x:1.1},{x:-1.3},{x:1.6}],
+    prompt:`Solve the IVP: y'' ${signedTerm(A)}y' + (${B})y = 0, y(0)=${a}, y'(0)=${b}. Find y(x).`,
+    solution:`Characteristic equation factors as (m-${r1})(m-${r2})=0, roots ${r1},${r2}. y=C1e^(${r1}x)+C2e^(${r2}x). <span class='final'>y = ${C1.toFixed(3)}e^(${r1}x) + ${C2.toFixed(3)}e^(${r2}x)</span>.` };
+}
+function T7_secondOrderRepeated() {
+  const r = randInt(-4,4);
+  const a = randInt(-6,6), b = randInt(-6,6);
+  const C2 = b - r*a;
+  const correctExpr = `((${a})+(${C2})*x)*e^((${r})*x)`;
+  return { type:'expr', vars:['x'], allowConstant:false, correctExpr,
+    samples:[{x:1.0},{x:-1.2},{x:1.5}],
+    prompt:`Solve the IVP: y'' ${signedTerm(-2*r)}y' + (${r*r})y = 0, y(0)=${a}, y'(0)=${b}. Find y(x).`,
+    solution:`Repeated root r=${r}. y=(C1+C2x)e^(${r}x). y(0)=${a} gives C1=${a}; y'(0)=${b} gives C2=${C2}. <span class='final'>y = (${a} + ${C2}x)e^(${r}x)</span>.` };
+}
+function T7_secondOrderComplex() {
+  const alpha = randInt(-3,3), beta = randInt(1,4);
+  const a = randInt(-6,6), b = randInt(-6,6);
+  const C2 = (b - alpha*a)/beta;
+  const correctExpr = `e^((${alpha})*x)*((${a})*cos((${beta})*x)+(${C2})*sin((${beta})*x))`;
+  return { type:'expr', vars:['x'], allowConstant:false, correctExpr,
+    samples:[{x:1.0},{x:-1.2},{x:1.4}],
+    prompt:`Solve the IVP: y'' ${signedTerm(-2*alpha)}y' + (${alpha*alpha+beta*beta})y = 0, y(0)=${a}, y'(0)=${b}. Find y(x).`,
+    solution:`Complex roots ${alpha}±${beta}i. y=e^(${alpha}x)(C1cos(${beta}x)+C2sin(${beta}x)). y(0)=${a} gives C1=${a}; y'(0)=${b} gives C2=${C2.toFixed(3)}. <span class='final'>y = e^(${alpha}x)(${a}cos(${beta}x) + ${C2.toFixed(3)}sin(${beta}x))</span>.` };
+}
+function T7_decayApplication() {
+  const H = randInt(2,20), N0 = randInt(10,1000), t = randInt(1,30);
+  const answer = N0*Math.pow(0.5, t/H);
+  return { type:'numeric', answer, tol: dynTol(answer,0.05,0.003),
+    prompt:`A radioactive sample has a half-life of ${H} years. Starting with ${N0} grams, how many grams remain after ${t} years?`,
+    solution:`N(t)=N0(1/2)^(t/H) = ${N0}(1/2)^(${t}/${H}) = <span class='final'>${answer.toFixed(4)} grams</span>.` };
+}
+function T7_coolingApplication() {
+  const k = randInt(1,9)/20;
+  const Tenv = randInt(20,75), T0 = Tenv + randInt(20,130);
+  const t = randInt(1,20);
+  const answer = Tenv + (T0-Tenv)*Math.exp(-k*t);
+  return { type:'numeric', answer, tol: dynTol(answer,0.05,0.003),
+    prompt:`An object at ${T0}°F is placed in a room at ${Tenv}°F and cools per Newton's Law with rate constant k=${k}. Find its temperature after ${t} minutes.`,
+    solution:`T(t)=Tenv+(T0-Tenv)e^(-kt) = ${Tenv}+(${T0}-${Tenv})e^(-${k}×${t}) = <span class='final'>${answer.toFixed(4)}°F</span>.` };
+}
+function T7_charRoots() {
+  let r1, r2;
+  do { r1 = randInt(-6,6); r2 = randInt(-6,6); } while (r1===r2);
+  const b = -(r1+r2), c = r1*r2;
+  return { type:'multi-numeric', orderIndependent:true,
+    fields:[{label:'r value 1', answer:r1, tol:0.01},{label:'r value 2', answer:r2, tol:0.01}],
+    prompt:`For y = e^(rx) to solve y'' ${signedTerm(b)}y' + (${c})y = 0, find the two possible values of r.`,
+    solution:`Substituting gives the characteristic equation m² ${signedTerm(b)}m + (${c}) = 0, factoring as (m-${r1})(m-${r2})=0. <span class='final'>r = ${r1} or r = ${r2}</span>.` };
+}
+function T7_logisticQualitative() {
+  const a = randInt(1,5)/10, K = randInt(20,200);
+  return { type:'reflect',
+    prompt:`Without solving explicitly, find the equilibrium solutions of dy/dt = ${a}y(1 − y/${K}) and classify each as stable or unstable.`,
+    solution:`Equilibria where dy/dt=0: y=0 and y=${K}. Near y=0, small y>0 gives dy/dt>0 (moves away) → <span class='final'>y=0 is unstable</span>. Near y=${K}, solutions converge back → <span class='final'>y=${K} is stable</span>.` };
+}
+
+// ---- ADDITIONAL DIFFERENTIAL EQUATIONS TEMPLATES (Euler's method, equilibria, linear systems) ----
+function T7_eulerMethod() {
+  const a = randChoice([-2,-1,1,2]), b = randChoice([-2,-1,0,1]);
+  const x0 = randInt(-3,3), y0 = randInt(-3,3);
+  const h = randChoice([0.1,0.2,0.25]);
+  const N = randInt(3,6);
+  let x=x0, y=y0;
+  for (let i=0;i<N;i++){ y = y + h*(a*x+b*y); x = x+h; }
+  const targetX = (x0 + N*h).toFixed(2);
+  const bTerm = b===0 ? '' : ` ${signedTerm(b)}y`;
+  return { type:'numeric', answer:y, tol:0.01,
+    prompt:`Use Euler's method with step size h=${h} to approximate y(${targetX}) for dy/dx = ${coefTermSigned(a,'x')}${bTerm}, y(${x0})=${y0}, taking ${N} steps.`,
+    solution:`Euler's method: y_(n+1) = y_n + h·f(x_n,y_n). Iterating ${N} times from (${x0},${y0}) with h=${h} gives <span class='final'>y ≈ ${y.toFixed(4)}</span>.` };
+}
+function T7_equilibria() {
+  const k = randNonZeroInt(-4,4);
+  let a, b;
+  do { a = randInt(-6,6); b = randInt(-6,6); } while (a===b);
+  return { type:'multi-numeric', orderIndependent:true,
+    fields:[{label:'equilibrium 1', answer:a, tol:0.01},{label:'equilibrium 2', answer:b, tol:0.01}],
+    prompt:`Find the equilibrium solutions of dy/dt = ${k}(y ${signedTerm(-a)})(y ${signedTerm(-b)}).`,
+    solution:`Set the right side to 0: y=${a} or y=${b}. <span class='final'>Equilibria at y = ${a} and y = ${b}</span> (phase-line sign analysis determines which is stable).` };
+}
+function T7_systemEigenvalues() {
+  let l1, l2;
+  do { l1 = randInt(-6,6); l2 = randInt(-6,6); } while (l1===l2);
+  const trace = l1+l2, det = l1*l2;
+  return { type:'multi-numeric', orderIndependent:true,
+    fields:[{label:'eigenvalue 1', answer:l1, tol:0.01},{label:'eigenvalue 2', answer:l2, tol:0.01}],
+    prompt:`Find the eigenvalues of the system x' = Ax, where A = [[0, 1], [${-det}, ${trace}]].`,
+    solution:`Characteristic equation: λ² ${signedTerm(-trace)}λ + (${det}) = 0, factoring as (λ-${l1})(λ-${l2})=0. <span class='final'>λ = ${l1} or λ = ${l2}</span>.` };
+}
+
+const sections = ["Limits & Continuity","Derivatives","Applications of Derivatives","Integrals","Applications of Integrals","Differential Equations","Sequences & Series","Multivariable Calculus"];
+const sectionTemplates = [
+  [T0_diffSquares, T0_sinRatio, T0_ratAtInfinity, T0_xlnx, T0_discontinuities],
+  [T1_powerRule, T1_productRule, T1_quotientRule, T1_implicit, T1_arctan, T1_logPower, T1_secondDeriv],
+  [T2_ladder, T2_optimizeRect, T2_cylinder, T2_cubicCritical, T2_linearApprox, T2_inflection, T2_lhopital],
+  [T3_powerRuleAntideriv, T3_uSub, T3_byParts, T3_lnIntegral, T3_partialFractions, T3_trigPower, T3_definiteSin2, T3_trigSub],
+  [T4_areaBetween, T4_diskVolume, T4_shellVolume, T4_arcLength, T4_pumpTank],
+  [T7_expGrowthDecay, T7_separableSqrt, T7_linearFirstOrder, T7_secondOrderDistinct, T7_secondOrderRepeated, T7_secondOrderComplex, T7_decayApplication, T7_coolingApplication, T7_charRoots, T7_logisticQualitative, T7_eulerMethod, T7_equilibria, T7_systemEigenvalues],
+  [T5_pSeriesLike, T5_ratioTest, T5_alternating, T5_radiusFinite, T5_radiusInfinite, T5_taylorExp, T5_maclaurinCos],
+  [T6_partials, T6_gradient, T6_criticalPoint, T6_doubleIntegral, T6_directionalDeriv, T6_polarArea, T6_lagrange]
+];
+const sectionCounts = [6,12,10,14,8,16,8,16]; // relative weights (sum to 90) used for proportional random draws
+const reflectTemplateBySection = {4: T4_pumpTank, 5: T7_logisticQualitative, 7: T6_polarArea}; // at most one guaranteed open-ended problem per included section
+
+function shuffleArray(arr){
+  for (let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]] = [arr[j],arr[i]];
+  }
+  return arr;
+}
+// Generates `count` problems drawn (with replacement, weighted by each section's relative importance)
+// from only the sections in `selectedSections` (an array of section indices). At most one open-ended
+// problem is guaranteed per included section that actually receives at least one slot.
+function generateProblemSet(selectedSections, count){
+  const pool = [];
+  selectedSections.forEach(secIdx => {
+    const weight = sectionCounts[secIdx];
+    for (let i=0;i<weight;i++) pool.push(secIdx);
+  });
+  const drawnSections = [];
+  for (let i=0;i<count;i++) drawnSections.push(randChoice(pool));
+  const bySec = {};
+  drawnSections.forEach((s,i) => { (bySec[s] = bySec[s]||[]).push(i); });
+  const results = new Array(count);
+  Object.keys(bySec).forEach(secKeyStr => {
+    const secIdx = Number(secKeyStr);
+    const idxList = bySec[secIdx];
+    const fullPool = sectionTemplates[secIdx];
+    const reflectFn = reflectTemplateBySection[secIdx];
+    if (reflectFn && idxList.length>0){
+      const gradeablePool = fullPool.filter(fn=>fn!==reflectFn);
+      const reflectPos = randChoice(idxList);
+      idxList.forEach(pos => {
+        results[pos] = { tmpl: (pos===reflectPos) ? reflectFn : randChoice(gradeablePool), secIdx };
+      });
+    } else {
+      idxList.forEach(pos => { results[pos] = { tmpl: randChoice(fullPool), secIdx }; });
+    }
+  });
+  let id = 1;
+  const probs = results.map(r => { const p = r.tmpl(); p.id = id++; p.section = r.secIdx; return p; });
+  return shuffleArray(probs);
+}
+// ================= CHECKER ENGINE =================
+function normalizeExpr(str){
+  let s = str.trim();
+  s = s.replace(/−/g, '-').replace(/×/g,'*').replace(/÷/g,'/');
+  s = s.replace(/\bln\s*\(/gi, 'log(');
+  s = s.replace(/\barctan\s*\(/gi, 'atan(');
+  s = s.replace(/\barcsin\s*\(/gi, 'asin(');
+  s = s.replace(/\barccos\s*\(/gi, 'acos(');
+  s = s.replace(/(\d)(\s*)([a-zA-Z(])/g, '$1*$3');
+  s = s.replace(/\)(\s*)(\()/g, ')*(');
+  s = s.replace(/\)(\s*)([a-zA-Z0-9])/g, ')*$2');
+  return s;
+}
+function isClose(a,b,relTol=1e-3,absTol=1e-3){
+  if (!isFinite(a) || !isFinite(b)) return false;
+  return Math.abs(a-b) <= absTol + relTol*Math.max(Math.abs(a),Math.abs(b));
+}
+function checkNumeric(userStr, answer, tol){
+  try{
+    const val = math.evaluate(normalizeExpr(userStr));
+    if (typeof val !== 'number' || !isFinite(val)) return {ok:false, msg:"Couldn't read that as a number."};
+    // Absolute tolerance only (each problem's tol already accounts for its own answer's magnitude
+    // at generation time) — no generic percentage fallback, so large-magnitude answers can't drift.
+    const ok = Math.abs(val-answer) <= tol;
+    return {ok, msg: ok ? 'Correct.' : 'Not quite — check your work and try again.'};
+  }catch(e){ return {ok:false, msg:"Couldn't evaluate that — check your syntax."}; }
+}
+function evalExprAtSamples(exprStr, samples){
+  const norm = normalizeExpr(exprStr);
+  return samples.map(scope => math.evaluate(norm, scope));
+}
+function checkExpr(userStr, correctExpr, samples, allowConstant){
+  try{
+    const uVals = evalExprAtSamples(userStr, samples);
+    const cVals = evalExprAtSamples(correctExpr, samples);
+    if (uVals.some(v => typeof v!=='number' || !isFinite(v))) return {ok:false, msg:"Couldn't evaluate your expression — check your syntax."};
+    if (allowConstant){
+      const diffs = uVals.map((v,i)=>v-cVals[i]);
+      const ok = diffs.every(d => isClose(d, diffs[0], 1e-3, 1e-3));
+      return {ok, msg: ok ? 'Correct.' : 'Not quite — check your work and try again.'};
+    } else {
+      const ok = uVals.every((v,i)=> isClose(v, cVals[i], 1e-3, 1e-3));
+      return {ok, msg: ok ? 'Correct.' : 'Not quite — check your work and try again.'};
+    }
+  }catch(e){ return {ok:false, msg:"Couldn't evaluate your expression — check your syntax."}; }
+}
+function checkText(userStr, accept){
+  const norm = userStr.trim().toLowerCase().replace(/[.\!]/g,'');
+  const ok = accept.some(a => norm.includes(a));
+  return {ok, msg: ok ? 'Correct.' : 'Not quite — check your work and try again.'};
+}
+function permutations(arr){
+  if (arr.length<=1) return [arr];
+  const result=[];
+  for(let i=0;i<arr.length;i++){
+    const rest = arr.slice(0,i).concat(arr.slice(i+1));
+    for(const p of permutations(rest)) result.push([arr[i],...p]);
+  }
+  return result;
+}
+function checkMultiNumeric(problem, values){
+  const fields = problem.fields;
+  const nums = values.map(v=>{ try{ return math.evaluate(normalizeExpr(v)); }catch(e){ return NaN; } });
+  if (nums.some(n => typeof n!=='number' || !isFinite(n))) return {ok:false, msg:"Couldn't read one of your answers as a number."};
+  if (problem.orderIndependent){
+    const idxPerms = permutations(fields.map((_,i)=>i));
+    for(const perm of idxPerms){
+      let allOk = true;
+      for(let i=0;i<fields.length;i++){
+        if (Math.abs(nums[i] - fields[perm[i]].answer) > fields[perm[i]].tol) { allOk=false; break; }
+      }
+      if (allOk) return {ok:true, msg:'Correct.'};
+    }
+    return {ok:false, msg:'Not quite — check your work and try again.'};
+  } else {
+    const ok = fields.every((f,i)=> Math.abs(nums[i] - f.answer) <= f.tol);
+    return {ok, msg: ok ? 'Correct.' : 'Not quite — check your work and try again.'};
+  }
+}
+function checkMultiExpr(problem, values){
+  for(let i=0;i<problem.fields.length;i++){
+    const res = checkExpr(values[i], problem.fields[i].correctExpr, problem.samples, false);
+    if (!res.ok) return res;
+  }
+  return {ok:true, msg:'Correct.'};
+}
+
+
+// ================= APP STATE =================
+let appState = 'setup'; // 'setup' | 'quiz' | 'results'
+let lifetimeSolved = 0;
+let config = { topics: [0,1,2,3,4,5,6,7], count: 20, timerEnabled: false, timerMinutes: 25 };
+let session = null; // { problems, currentIndex, answers:{id:{checked,correct,values}}, solutionUnlocked:{id:bool}, timerEndTimestamp, startedAt, endedAt, endReason }
+let timerInterval = null;
+
+// ================= PERSISTENCE =================
+async function loadPersistent(){
+  try{
+    const ltRes = await window.storage.get('calc_lifetime', false);
+    if (ltRes && ltRes.value) lifetimeSolved = JSON.parse(ltRes.value);
+  }catch(e){ lifetimeSolved = 0; }
+  try{
+    const cfgRes = await window.storage.get('calc_last_config', false);
+    if (cfgRes && cfgRes.value) config = Object.assign({}, config, JSON.parse(cfgRes.value));
+  }catch(e){}
+  try{
+    const sessRes = await window.storage.get('calc_active_session', false);
+    if (sessRes && sessRes.value){
+      session = JSON.parse(sessRes.value);
+      appState = 'quiz';
+    }
+  }catch(e){}
+}
+async function saveLifetime(){ try{ await window.storage.set('calc_lifetime', JSON.stringify(lifetimeSolved), false); }catch(e){} }
+async function saveLastConfig(){ try{ await window.storage.set('calc_last_config', JSON.stringify(config), false); }catch(e){} }
+async function saveSession(){ try{ if (session) await window.storage.set('calc_active_session', JSON.stringify(session), false); }catch(e){} }
+async function clearSession(){ try{ await window.storage.delete('calc_active_session', false); }catch(e){} }
+
+// ================= HELPERS =================
+function gradeableProblems(){ return session.problems.filter(p => p.type !== 'reflect'); }
+function formatClock(ms){
+  const totalSec = Math.max(0, Math.ceil(ms/1000));
+  const m = Math.floor(totalSec/60), s = totalSec%60;
+  return `${m}:${String(s).padStart(2,'0')}`;
+}
+function correctAnswerFieldsCount(problem){
+  if (problem.type==='multi-numeric' || problem.type==='multi-expr') return problem.fields.length;
+  return 1;
+}
+
+// ================= SETUP SCREEN =================
+function renderSetup(){
+  const main = document.getElementById('main');
+  const suggestedMinutes = Math.max(5, Math.round(config.count*1.2));
+  main.innerHTML = `
+    <div class="setup-section">
+      <div class="setup-label">
+        <span>Choose topics</span>
+        <div class="quickbtns">
+          <button id="selAll">All</button>
+          <button id="selNone">None</button>
+        </div>
+      </div>
+      <div class="topic-grid" id="topicGrid">
+        ${sections.map((name,i)=>`
+          <label class="topic-chip ${config.topics.includes(i)?'checked':''}" data-idx="${i}">
+            <input type="checkbox" data-idx="${i}" ${config.topics.includes(i)?'checked':''}>
+            <span class="tname">${name}</span>
+            <span class="tweight">${sectionCounts[i]}× weight</span>
+          </label>`).join('')}
+      </div>
+    </div>
+
+    <div class="setup-section">
+      <div class="setup-label">How many questions?</div>
+      <div class="count-row">
+        <input type="number" id="countInput" min="1" max="200" value="${config.count}">
+        <div class="preset-row" id="presetRow">
+          ${[10,20,30,50,90].map(n=>`<button data-n="${n}" class="${config.count===n?'active':''}">${n}</button>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="setup-section">
+      <div class="setup-label">Timer (optional)</div>
+      <div class="timer-toggle-row">
+        <input type="checkbox" id="timerToggle" ${config.timerEnabled?'checked':''}>
+        <label for="timerToggle" style="font-size:14px;">Put a clock on it, exam-style</label>
+      </div>
+      <div class="timer-config" id="timerConfig" style="${config.timerEnabled?'':'display:none;'}">
+        <input type="number" id="timerMinutes" min="1" max="240" value="${config.timerMinutes || suggestedMinutes}">
+        <span class="timer-hint">minutes for the whole set (suggested: ${suggestedMinutes})</span>
+      </div>
+    </div>
+
+    <div class="start-btn-row">
+      <button class="start-btn" id="startBtn">Start Test</button>
+      <span class="start-warning hidden" id="startWarning" style="display:none;">Pick at least one topic first.</span>
+    </div>
+  `;
+
+  document.querySelectorAll('.topic-chip').forEach(chip=>{
+    chip.addEventListener('click', (e)=>{
+      if (e.target.tagName !== 'INPUT') {
+        const cb = chip.querySelector('input');
+        cb.checked = !cb.checked;
+      }
+      const idx = Number(chip.dataset.idx);
+      const checked = chip.querySelector('input').checked;
+      if (checked && !config.topics.includes(idx)) config.topics.push(idx);
+      if (!checked) config.topics = config.topics.filter(t=>t!==idx);
+      chip.classList.toggle('checked', checked);
+    });
+  });
+  document.getElementById('selAll').addEventListener('click', ()=>{ config.topics = sections.map((_,i)=>i); renderSetup(); });
+  document.getElementById('selNone').addEventListener('click', ()=>{ config.topics = []; renderSetup(); });
+
+  document.getElementById('countInput').addEventListener('input', (e)=>{
+    config.count = Math.max(1, Math.min(200, Number(e.target.value)||1));
+    document.querySelectorAll('#presetRow button').forEach(b=> b.classList.toggle('active', Number(b.dataset.n)===config.count));
+  });
+  document.querySelectorAll('#presetRow button').forEach(b=>{
+    b.addEventListener('click', ()=>{ config.count = Number(b.dataset.n); document.getElementById('countInput').value = config.count; renderSetup(); });
+  });
+
+  document.getElementById('timerToggle').addEventListener('change', (e)=>{
+    config.timerEnabled = e.target.checked;
+    document.getElementById('timerConfig').style.display = config.timerEnabled ? 'flex' : 'none';
+  });
+  document.getElementById('timerMinutes').addEventListener('input', (e)=>{
+    config.timerMinutes = Math.max(1, Math.min(240, Number(e.target.value)||suggestedMinutes));
+  });
+
+  document.getElementById('startBtn').addEventListener('click', startTest);
+}
+
+async function startTest(){
+  if (config.topics.length === 0){
+    document.getElementById('startWarning').style.display = 'inline';
+    return;
+  }
+  await saveLastConfig();
+  const problems = generateProblemSet(config.topics, config.count);
+  session = {
+    config: Object.assign({}, config),
+    problems,
+    currentIndex: 0,
+    answers: {},
+    solutionUnlocked: {},
+    draftValues: {},
+    timerEndTimestamp: config.timerEnabled ? (Date.now() + config.timerMinutes*60000) : null,
+    startedAt: Date.now(),
+    endedAt: null,
+    endReason: null,
+    reviewing: false
+  };
+  appState = 'quiz';
+  await saveSession();
+  render();
+}
+
+// ================= QUIZ SCREEN =================
+function fieldInputsHTML(problem, draft){
+  draft = draft || {};
+  if (problem.type==='numeric') return `<div class="field"><label>Answer</label><input type="text" data-role="ans" placeholder="e.g. 3/5" value="${draft.v0||''}"></div>`;
+  if (problem.type==='text') return `<div class="field"><label>Answer</label><input type="text" data-role="ans" placeholder="converges / diverges" value="${draft.v0||''}"></div>`;
+  if (problem.type==='expr') return `<div class="field" style="flex:1;"><label>Answer</label><input type="text" data-role="ans" style="width:100%;" placeholder="e.g. 2*x*cos(x^2)" value="${draft.v0||''}"></div>`;
+  if (problem.type==='multi-numeric') return problem.fields.map((f,i)=>`<div class="field"><label>${f.label}</label><input type="text" data-role="ans${i}" placeholder="value" value="${draft['v'+i]||''}"></div>`).join('');
+  if (problem.type==='multi-expr') return problem.fields.map((f,i)=>`<div class="field" style="flex:1;"><label>${f.label}</label><input type="text" data-role="ans${i}" style="width:100%;" placeholder="expression" value="${draft['v'+i]||''}"></div>`).join('');
+  return '';
+}
+
+function renderQuiz(){
+  const main = document.getElementById('main');
+  const p = session.problems[session.currentIndex];
+  const isReflect = p.type === 'reflect';
+  const answer = session.answers[p.id];
+  const unlocked = !!session.solutionUnlocked[p.id];
+  const draft = session.draftValues[p.id] || {};
+  const total = session.problems.length;
+  const idx = session.currentIndex;
+
+  let cardStateClass = '';
+  if (answer) cardStateClass = answer.correct ? 'solved-correct' : 'solved-incorrect';
+
+  const timerHtml = (session.timerEndTimestamp && !session.reviewing) ? `<div class="timer-badge mono" id="timerBadge">--:--</div>` : '';
+
+  main.innerHTML = `
+    <div class="quiz-topbar">
+      <span class="quiz-progress-text">${session.reviewing ? 'REVIEWING' : 'QUESTION'} ${idx+1} / ${total}</span>
+      ${timerHtml}
+      ${session.reviewing
+        ? `<button class="btn" id="backToResultsBtn">← Back to Results</button>`
+        : `<span id="endTestControl"><button class="btn danger" id="endTestBtn">End Test</button></span>`}
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:${100*(idx+1)/total}%"></div></div>
+
+    <div class="flashcard ${cardStateClass}">
+      <div class="card-topic">§ ${sections[p.section]}</div>
+      <div class="card-prompt">${p.prompt}${isReflect?'<span class="badge-open">open-ended</span>':''}</div>
+
+      ${!isReflect ? `
+      <div class="answer-row">
+        ${fieldInputsHTML(p, draft)}
+        <button class="check-btn" data-action="check">Check</button>
+      </div>
+      ${(p.type==='expr'||p.type==='multi-expr') ? '<span class="hint-text">Use * and ^, e.g. 2*x*log(x). No +C needed.</span>' : ''}
+      <div class="feedback ${answer?'':'hidden'} ${answer&&answer.correct?'correct':''}" id="feedback">
+        <span class="mark">${answer ? (answer.correct?'✓':'✗') : ''}</span>
+        <span class="msg">${answer ? answer.msg : ''}</span>
+      </div>
+      ` : ''}
+
+      ${unlocked || session.reviewing ? `
+        <details class="solution" ${session.reviewing?'open':''}>
+          <summary>Show worked solution</summary>
+          <div class="sol-body">${p.solution}</div>
+        </details>
+      ` : (isReflect ? `
+        <button class="reveal-btn" data-action="reveal">I've worked through it — reveal solution</button>
+      ` : `
+        <div class="lock-notice">🔒 Solution locked — submit an answer above to unlock it.</div>
+      `)}
+    </div>
+
+    <div class="nav-row">
+      <button class="btn" id="prevBtn" ${idx===0?'disabled':''}>← Previous</button>
+      <span class="spacer"></span>
+      ${idx === total-1
+        ? `<button class="btn primary" id="finishBtn">${session.reviewing ? 'Back to Results' : 'Finish Test'}</button>`
+        : `<button class="btn primary" id="nextBtn">Next →</button>`}
+    </div>
+  `;
+
+  // wire input drafts
+  if (!isReflect){
+    const inputs = main.querySelectorAll('.field input');
+    inputs.forEach((el, i) => {
+      el.addEventListener('input', ()=>{
+        session.draftValues[p.id] = session.draftValues[p.id] || {};
+        session.draftValues[p.id]['v'+i] = el.value;
+      });
+      el.addEventListener('keydown', (e)=>{
+        if (e.key==='Enter'){ e.preventDefault(); handleCheck(p); }
+      });
+    });
+    main.querySelector('[data-action="check"]').addEventListener('click', ()=> handleCheck(p));
+  } else {
+    const revealBtn = main.querySelector('[data-action="reveal"]');
+    if (revealBtn) revealBtn.addEventListener('click', ()=> handleReveal(p));
+  }
+
+  const prevBtn = document.getElementById('prevBtn');
+  if (prevBtn) prevBtn.addEventListener('click', ()=> navigate(-1));
+  const nextBtn = document.getElementById('nextBtn');
+  if (nextBtn) nextBtn.addEventListener('click', ()=> navigate(1));
+  const finishBtn = document.getElementById('finishBtn');
+  if (finishBtn) finishBtn.addEventListener('click', ()=> session.reviewing ? goToResults() : endTest('finished'));
+  const endTestBtn = document.getElementById('endTestBtn');
+  if (endTestBtn) endTestBtn.addEventListener('click', showEndTestConfirm);
+  const backBtn = document.getElementById('backToResultsBtn');
+  if (backBtn) backBtn.addEventListener('click', goToResults);
+
+  updateTimerDisplay();
+}
+
+// In-page confirmation for ending a test early — deliberately avoids window.confirm(),
+// since sandboxed iframe environments (like this artifact) commonly block native dialogs
+// and silently return a falsy value, which would make the button appear to do nothing.
+function showEndTestConfirm(){
+  const control = document.getElementById('endTestControl');
+  control.innerHTML = `
+    <span class="mono" style="font-size:12px; color:var(--red); margin-right:8px;">End test now?</span>
+    <button class="btn danger" id="confirmEndYes">Yes, end it</button>
+    <button class="btn" id="confirmEndNo">Cancel</button>
+  `;
+  document.getElementById('confirmEndYes').addEventListener('click', ()=> endTest('early'));
+  document.getElementById('confirmEndNo').addEventListener('click', ()=>{
+    control.innerHTML = `<button class="btn danger" id="endTestBtn">End Test</button>`;
+    document.getElementById('endTestBtn').addEventListener('click', showEndTestConfirm);
+  });
+}
+
+function getInputValues(problem){
+  const count = correctAnswerFieldsCount(problem);
+  if (count === 1) return document.querySelector('[data-role="ans"]').value;
+  const vals = [];
+  for (let i=0;i<count;i++) vals.push(document.querySelector(`[data-role="ans${i}"]`).value);
+  return vals;
+}
+
+async function handleCheck(problem){
+  let result;
+  const values = getInputValues(problem);
+  if (problem.type==='numeric') result = checkNumeric(values, problem.answer, problem.tol);
+  else if (problem.type==='text') result = checkText(values, problem.accept);
+  else if (problem.type==='expr') result = checkExpr(values, problem.correctExpr, problem.samples, problem.allowConstant);
+  else if (problem.type==='multi-numeric') result = checkMultiNumeric(problem, values);
+  else if (problem.type==='multi-expr') result = checkMultiExpr(problem, values);
+
+  const wasAlreadyCorrect = session.answers[problem.id] && session.answers[problem.id].correct;
+  session.answers[problem.id] = { checked:true, correct:result.ok, msg:result.msg };
+  session.solutionUnlocked[problem.id] = true;
+  if (result.ok && !wasAlreadyCorrect){ lifetimeSolved += 1; await saveLifetime(); updateLifetimeBadge(); }
+  await saveSession();
+  renderQuiz();
+}
+async function handleReveal(problem){
+  session.solutionUnlocked[problem.id] = true;
+  await saveSession();
+  renderQuiz();
+}
+
+function navigate(delta){
+  session.currentIndex = Math.max(0, Math.min(session.problems.length-1, session.currentIndex + delta));
+  saveSession();
+  renderQuiz();
+}
+
+function updateLifetimeBadge(){
+  document.getElementById('lifetimeBadge').textContent = `Lifetime solved: ${lifetimeSolved}`;
+}
+
+// ---- Timer ----
+function updateTimerDisplay(){
+  clearInterval(timerInterval);
+  if (!session || !session.timerEndTimestamp || session.reviewing) return;
+  const tick = () => {
+    const badge = document.getElementById('timerBadge');
+    if (!badge) { clearInterval(timerInterval); return; }
+    const remaining = session.timerEndTimestamp - Date.now();
+    badge.textContent = formatClock(remaining);
+    badge.classList.toggle('urgent', remaining <= 60000);
+    if (remaining <= 0){
+      clearInterval(timerInterval);
+      endTest('timeup');
+    }
+  };
+  tick();
+  timerInterval = setInterval(tick, 1000);
+}
+
+async function endTest(reason){
+  clearInterval(timerInterval);
+  session.endedAt = Date.now();
+  session.endReason = reason;
+  session.reviewing = false;
+  await saveSession();
+  appState = 'results';
+  render();
+}
+
+function goToResults(){
+  session.reviewing = false;
+  appState = 'results';
+  render();
+}
+
+// ================= RESULTS SCREEN =================
+function renderResults(){
+  clearInterval(timerInterval);
+  const main = document.getElementById('main');
+  const gradeable = gradeableProblems();
+  const correctCount = gradeable.filter(p => session.answers[p.id] && session.answers[p.id].correct).length;
+  const attemptedCount = gradeable.filter(p => session.answers[p.id]).length;
+  const openCount = session.problems.length - gradeable.length;
+  const elapsedMs = (session.endedAt || Date.now()) - session.startedAt;
+  const elapsedMin = Math.floor(elapsedMs/60000), elapsedSec = Math.floor((elapsedMs%60000)/1000);
+
+  const reasonText = session.endReason==='timeup' ? "⏰ Time's up!" : session.endReason==='early' ? 'Ended early.' : 'Test complete.';
+
+  main.innerHTML = `
+    <div class="results-summary">
+      <div class="mono" style="color:var(--muted); font-size:12px; letter-spacing:1px; text-transform:uppercase;">${reasonText}</div>
+      <div class="results-score">${correctCount} / ${gradeable.length}</div>
+      <div class="results-sub">correct (${attemptedCount} attempted, ${gradeable.length-attemptedCount} skipped)${openCount?` · ${openCount} open-ended reviewed separately`:''}</div>
+      <div class="results-sub">Time: ${elapsedMin}m ${elapsedSec}s</div>
+    </div>
+
+    <div class="setup-label">Review — tap any question</div>
+    <div class="results-list">
+      ${session.problems.map((p,i)=>{
+        const ans = session.answers[p.id];
+        const icon = p.type==='reflect' ? {cls:'open', ch:'◆'} : (!ans ? {cls:'unattempted', ch:'—'} : (ans.correct ? {cls:'correct', ch:'✓'} : {cls:'incorrect', ch:'✗'}));
+        const shortPrompt = p.prompt.replace(/<[^>]+>/g,'').slice(0,70);
+        return `<div class="results-row" data-idx="${i}">
+          <span class="ricon ${icon.cls}">${icon.ch}</span>
+          <span class="rtext">${i+1}. ${shortPrompt}${p.prompt.length>70?'…':''}</span>
+          <span class="rtopic">${sections[p.section]}</span>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="start-btn-row">
+      <button class="start-btn" id="newTestBtn">Start New Test</button>
+    </div>
+  `;
+
+  main.querySelectorAll('.results-row').forEach(row=>{
+    row.addEventListener('click', ()=>{
+      session.currentIndex = Number(row.dataset.idx);
+      session.reviewing = true;
+      appState = 'quiz';
+      render();
+    });
+  });
+  document.getElementById('newTestBtn').addEventListener('click', async ()=>{
+    session = null;
+    await clearSession();
+    appState = 'setup';
+    render();
+  });
+}
+
+// ================= ROOT RENDER =================
+function render(){
+  updateLifetimeBadge();
+  if (appState === 'setup') renderSetup();
+  else if (appState === 'quiz') renderQuiz();
+  else if (appState === 'results') renderResults();
+}
+
+(async function init(){
+  await loadPersistent();
+  render();
+})();
+
+</script>
+</body>
+</html>
