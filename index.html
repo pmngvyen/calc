@@ -983,17 +983,13 @@ function renderSetup(){
     </div>
   `;
 
-  document.querySelectorAll('.topic-chip').forEach(chip=>{
-    chip.addEventListener('click', (e)=>{
-      if (e.target.tagName !== 'INPUT') {
-        const cb = chip.querySelector('input');
-        cb.checked = !cb.checked;
-      }
-      const idx = Number(chip.dataset.idx);
-      const checked = chip.querySelector('input').checked;
-      if (checked && !config.topics.includes(idx)) config.topics.push(idx);
-      if (!checked) config.topics = config.topics.filter(t=>t!==idx);
-      chip.classList.toggle('checked', checked);
+  document.querySelectorAll('.topic-chip input[type="checkbox"]').forEach(cb=>{
+    cb.addEventListener('change', ()=>{
+      const chip = cb.closest('.topic-chip');
+      const idx = Number(cb.dataset.idx);
+      if (cb.checked && !config.topics.includes(idx)) config.topics.push(idx);
+      if (!cb.checked) config.topics = config.topics.filter(t=>t!==idx);
+      chip.classList.toggle('checked', cb.checked);
     });
   });
   document.getElementById('selAll').addEventListener('click', ()=>{ config.topics = sections.map((_,i)=>i); renderSetup(); });
